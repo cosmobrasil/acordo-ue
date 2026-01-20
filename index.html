@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oportunidades UE-Mercosul | Guia para Empresários</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="cosmob.png" alt="Cosmob Logo" class="logo">
+                </div>
+                <div class="title-container">
+                    <h1>🇪🇺 UE-Mercosul 🇧🇷</h1>
+                    <p class="subtitle">Descubra oportunidades de negócios no acordo comercial</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Introduction Section -->
+        <section id="intro" class="intro-section">
+            <div class="card">
+                <h2>Bem-vindo ao Guia de Oportunidades</h2>
+                <p>Este instrumento ajuda empresários a identificar oportunidades de compra e venda criadas pelo Acordo Comercial UE-Mercosul.</p>
+                <div class="info-box">
+                    <h3>📊 O que você precisa informar:</h3>
+                    <ul>
+                        <li>Seu produto ou serviço</li>
+                        <li>Setor de atuação</li>
+                        <li>Tipo de operação (exportar ou importar)</li>
+                    </ul>
+                </div>
+                <button class="btn-primary" onclick="showForm()">
+                    Começar Análise
+                </button>
+            </div>
+
+            <!-- Quick Highlights -->
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="highlight-icon">📉</div>
+                    <h3>Redução de Tarifas</h3>
+                    <p>91% das tarifas eliminadas ao longo de 10 anos para produtos industriais</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">🥩</div>
+                    <h3>Agricultura</h3>
+                    <p>Quotas preferenciais para 99.000 toneladas de carne bovina</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">🏭</div>
+                    <h3>Indústria</h3>
+                    <p>Eliminação imediata de tarifas para produtos farmacêuticos e químicos</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">⚖️</div>
+                    <h3>Regras de Origem</h3>
+                    <p>Critérios claros para qualificação às preferências</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section id="form-section" class="form-section hidden">
+            <div class="card">
+                <h2>Informações do seu Negócio</h2>
+                <form id="opportunity-form" onsubmit="analyzeOpportunity(event)">
+                    <div class="form-group">
+                        <label for="sector">* Setor de Atuação:</label>
+                        <select id="sector" name="sector" required>
+                            <option value="">Selecione...</option>
+                            <option value="agricultura">Agricultura e Pecuária</option>
+                            <option value="industria">Indústria e Manufatura</option>
+                            <option value="servicos">Serviços</option>
+                            <option value="quimicos">Produtos Químicos e Farmacêuticos</option>
+                            <option value="automotivo">Automotivo e Peças</option>
+                            <option value="textil">Têxtil e Vestuário</option>
+                            <option value="alimentos">Alimentos e Bebidas</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product">* Produto ou Serviço:</label>
+                        <input
+                            type="text"
+                            id="product"
+                            name="product"
+                            placeholder="Ex: Carne bovina, Soja, Máquinas industriais..."
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="operation">* Tipo de Operação:</label>
+                        <select id="operation" name="operation" required>
+                            <option value="">Selecione...</option>
+                            <option value="export">Quero Exportar (Brasil → UE)</option>
+                            <option value="import">Quero Importar (UE → Brasil)</option>
+                            <option value="both">Ambos</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="current-export">Já exporta ou importa atualmente?</label>
+                        <select id="current-export" name="current-export">
+                            <option value="nao">Não</option>
+                            <option value="sim">Sim</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company-size">Porte da Empresa:</label>
+                        <select id="company-size" name="company-size">
+                            <option value="pequeno">Pequeno (até 50 funcionários)</option>
+                            <option value="medio">Médio (51-250 funcionários)</option>
+                            <option value="grande">Grande (+250 funcionários)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="showIntro()">
+                            Voltar
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            Analisar Oportunidades
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="results-section hidden">
+            <div class="results-header">
+                <h2>📋 Análise de Oportunidades</h2>
+                <button class="btn-link" onclick="showForm()">Nova consulta</button>
+            </div>
+
+            <!-- Opportunity Level -->
+            <div id="opportunity-level" class="opportunity-card">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Main Opportunities -->
+            <div id="main-opportunities" class="opportunities-list">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Requirements -->
+            <div id="requirements" class="requirements-section">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Next Steps -->
+            <div id="next-steps" class="next-steps-section">
+                <h3>🎯 Próximos Passos Recomendados</h3>
+                <div id="next-steps-content">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn-secondary" onclick="showForm()">
+                    Nova Consulta
+                </button>
+                <button class="btn-primary" onclick="window.print()">
+                    🖨️ Imprimir Relatório
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Baseado no Acordo Comercial UE-Mercosul | Última atualização: 2024</p>
+            <p class="disclaimer">
+                Este instrumento fornece informações orientativas. Consulte sempre especialistas em comércio exterior antes de tomar decisões de negócios.
+            </p>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
